@@ -1,65 +1,130 @@
-README.txt
-
 SmartCafe Assistant
--------------------
+A Python-based intelligent chatbot for SmartCafe that provides automated customer service through a command-line interface. The assistant answers common queries about menu items, pricing, and operating hours using natural language processing.
+🎯 Features
 
-1. Program Structure
+Menu Inquiries: Browse available drinks and beverages
+Price Queries: Get instant pricing information for specific items
+Operating Hours: Check opening and closing times for any day of the week
+Natural Language Processing: Uses regex-based intent detection for conversational queries
+Conversation Logging: Tracks all interactions for quality assurance and analytics
 
-This is a simple chatbot that runs in your terminal. It's made for SmartCafe to answer common customer questions like:
+🚀 Quick Start
+Prerequisites
 
-- “What drinks do you have?”
-- “How much is a Hot Chocolate?”
-- “When are you open on Friday?”
+Python 3.7 or higher
+cafe_data.json file in the same directory
 
-It works by reading data from a local file called `cafe_data.json`.
+Installation
+bash# Clone the repository
+git clone https://github.com/yourusername/smartcafe-assistant.git
+cd smartcafe-assistant
 
-When you run the program, it interacts with you like a real assistant. You can ask about the drinks, their prices, or the café's working hours, and it will give friendly answers. You can keep chatting until you type `exit`, `quit`, or `bye`.
+# Run the program
+python smartcafe_bot.py
+Usage
+Start the chatbot and interact naturally:
+Welcome to SmartCafe Assistant!
+You: What drinks do you have?
+Bot: We offer: Espresso, Latte, Cappuccino, Mocha, Hot Chocolate...
 
+You: How much is a Latte?
+Bot: A Latte costs $4.50
 
-------------------------------------------------------------------------------
+You: When are you open on Friday?
+Bot: We're open Friday from 8:00 AM to 10:00 PM
 
-2. Class and Method Roles
+You: exit
+Bot: Thank you for visiting SmartCafe! Have a great day!
+📁 Project Structure
+smartcafe-assistant/
+│
+├── smartcafe_bot.py      # Main application file
+├── cafe_data.json        # Menu and hours data
+└── README.md             # Documentation
+🏗️ Architecture
+Class Structure
+SmartCafeBot
+Main chatbot class handling customer queries.
+Methods:
 
-- SmartCafeBot Class:
-  - __init__(menu, drinks, opening_hours):
-    Initializes the bot with menu data, list of drinks, and opening hours.
-  - handle_query(query):
-    Processes a user's question and returns the required response.
-    Uses regex to identify question topics like the drinks available, pricing, or opening hours.
-    Handles queries about drinks list, specific drink prices, and opening hours for specific days or the full week.
-    If the drink request or the day request is not available in the `cafe_data.json` file, a list of all the available drinks or opening hours of the week will be presented.
+__init__(menu, drinks, opening_hours): Initializes bot with café data
+handle_query(query): Processes user input and returns appropriate response
 
-- ResearchAgent Class:
-  - __init__():
-    Initializes an empty log to store conversation history.
-  - record_query(query, response):
-    Saves each user question and bot response pair in the log.
-  - show_log():
-    Returns the full conversation log.
+Query Types Supported:
 
-- main() Function:
-  - Loads café data from 'cafe_data.json'.
-  - Instantiates SmartCafeBot and ResearchAgent objects.
-  - Runs a continous while loop to accept user input, get a response from the bot, display output, and log interactions.
-  - If the data file is missing, the program shows an error message and stops safely.
+Drinks list: "What drinks do you have?" / "Show me the menu"
+Specific pricing: "How much is [drink]?" / "Price of [drink]"
+Operating hours: "When are you open?" / "What time do you close on [day]?"
 
-------------------------------------------------------------------------------
+ResearchAgent
+Conversation logging and analytics class.
+Methods:
 
-3. Regex Usage for Intent Detection
+__init__(): Initializes empty conversation log
+record_query(query, response): Stores query-response pairs
+show_log(): Returns complete conversation history
 
-The bot uses regular expressions(regex) to figure out what you’re asking — like a smart search for keywords in your sentence.
+Intent Detection
+The bot uses regular expressions for intent recognition:
+IntentRegex PatternExample QueriesDrinks Listdrink|beverage|offering|menu"What drinks do you have?"Pricingprice|cost|how much"How much is a Mocha?"Hoursopen|close|timing|schedule|hours"When are you open?"Specific DayDay names (Monday-Sunday)"Are you open on Friday?"Specific DrinkDrink names from menu"Price of Latte?"
+Data Format
+The cafe_data.json file should follow this structure:
+json{
+  "menu": {
+    "Espresso": 3.50,
+    "Latte": 4.50,
+    "Cappuccino": 4.00,
+    "Mocha": 5.00
+  },
+  "opening_hours": {
+    "Monday": "8:00 AM - 9:00 PM",
+    "Tuesday": "8:00 AM - 9:00 PM",
+    "Friday": "8:00 AM - 10:00 PM"
+  }
+}
+🛠️ Technical Details
+Technologies:
 
-Here’s how it works:
+Python 3.x
+Regular Expressions (re module)
+JSON file handling
 
-- If you ask about drinks, it looks for words like **drink, beverage, or offering**.
-- If you ask about prices, it looks for **price, cost, how much, or menu**.
-- If you ask about hours, it looks for words like **open, close, timing, or schedule**.
-- If you mention a **day** (like Monday or Friday), it gives the hours for that day.
-- If you mention a **drink by name** (like “Latte” or “Mocha”), it gives the price just for that one.
+Error Handling:
 
-Example:  
-If you type `How much is a Mocha?` → the bot will search for the word “mocha” in your question and match it exactly so it doesn’t confuse it with a word like “mochaccino.”
+Missing data file detection
+Invalid drink/day name fallback responses
+Case-insensitive query matching
 
-------------------------------------------------------------------------------
+📝 Example Interactions
+python# Drinks inquiry
+"What beverages do you offer?" 
+→ Lists all available drinks
 
-End of README.txt
+# Price check
+"How much does a Hot Chocolate cost?"
+→ Returns specific price
+
+# Hours for specific day
+"What time do you open on Saturday?"
+→ Returns Saturday hours or full week schedule if day not specified
+
+# Unrecognized drink
+"How much is a Frappuccino?"
+→ Returns full menu (drink not in database)
+🔧 Customization
+To add new drinks or modify hours:
+
+Edit cafe_data.json
+Add items to the menu object with pricing
+Update opening_hours with new schedule
+Restart the bot
+
+🚀 Future Enhancements
+
+ Web interface using Flask/Django
+ Database integration (PostgreSQL/MongoDB)
+ Machine learning for improved intent recognition
+ Multi-language support
+ Order placement functionality
+ Payment integration
+
