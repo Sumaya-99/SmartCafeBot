@@ -1,0 +1,35 @@
+Smart Cafe Assistant ChatBot
+
+overview:
+
+this project is a console based chatbot assistant designed for SmartCafe, it is purpose is to help and assist answer any questions from the customer about the menue, prices, nutritional info, and opening hours of the cafe using a local JSON file that contains the base knowledge of the chatbot.
+
+Program Structure:
+there are 2 main classes:
+
+1/ SmartCafeBot: Handles user queries about drinks, prices, opening hours, full menu, etc.
+it's Key methods:
+↦handle_query(query): Uses regular expressions (regex) to detect user intents like:
+•Asking for drinks list (keywords: drinks, beverages, offerings).
+•Asking for prices or menu details (keywords: price, cost, how much, menu).
+•Asking about opening hours (keywords: hours, open, close, timing, schedule).
+•Provides exact answers when the user mentions specific drinks or days.
+•Returns fallback messages for unrecognized queries.
+
+2/ ResearchAgent: Stores and records user queries and bot responses for future improvement of the chatbot.
+↦ it's Key methods:
+•record_query(query, response): Saves the question and answer pairs.
+•show_log(): Returns the stored interaction history (useful for debugging or analytics).
+
+cafe_data.json: JSON file containing the cafe’s menu, drinks, nutritional information, prices, and opening hours.
+
+
+How the Program Works:
+1/The program starts by loading cafe_data.json into Python dictionaries and lists.
+2/It creates instances of SmartCafeBot and ResearchAgent.
+3/It welcomes the user and enters a chat loop.
+4/User inputs are passed to the handle_query method of SmartCafeBot.
+5/The bot returns a formatted answer based on the user’s question.
+6/The ResearchAgent records the interaction.
+7/The loop continues until the user types "exit", "quit", or "bye".
+
